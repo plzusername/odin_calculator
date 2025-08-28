@@ -2,61 +2,45 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <title>My calclol</title>
+    <title>Calculator</title>
 </head>
 <body>
-    <div class="calc-body">
-        <div class="calc-display">
-            <p class="display-text">0</p>
+    <div class="calculator-body">
+        <div class="display-container">
+            <p class="display-text"></p>
         </div>
-        <div class="buttons-container">
-            <div class="first row">
-                <button class="del clear">clear</button>
-                <button class="del delete">Delete</button>
-                <button class="operator divide">/</button>
+        <div class="calculator-buttons">
+            <div class="button-row-1">
+                <button class="backspace">Backspace</button>
+                <button class="clear">Clear</button>
             </div>
-            <div class="second row">
-                <button class="number seven">7</button>
-                <button class="number eight">8</button>
-                <button class="number nine">9</button> 
-                <button class="operator multiply">*</button> 
+            <div class="button-row-2">
+                <button class="number-button" id="7">7</button>
+                <button class="number-button" id="8">8</button>
+                <button class="number-button" id="9">9</button>
+                <button class="operator-button" id="divide">/</button>
             </div>
-            <div class="third row">
-                <button class="number four">4</button>
-                <button class="number five">5</button>
-                <button class="number six">6</button> 
-                <button class="operator minus">-</button> 
+            <div class="button-row-3">
+                <button class="number-button" id="4">4</button>
+                <button class="number-button" id="5">5</button>
+                <button class="number-button" id="6">6</button>
+                <button class="operator-button" id="multiply">*</button>
             </div>
-            <div class="fourth row">
-                <button class="number one">1</button>
-                <button class="number two">2</button>
-                <button class="number three">3</button> 
-                <button class="operator plus">+</button> 
+            <div class="button-row-4">
+                <button class="number-button" id="1">1</button>
+                <button class="number-button" id="2">2</button>
+                <button class="number-button" id="3">3</button>
+                <button class="operator-button" id="subtract">-</button>
             </div>
-            <div class="fifth row">
-                <button class="dot decimal">.</button>
-                <button class="number zero">0</button>
-                <button class="equals">=</button> 
+            <div class="button-row-5">
+                <button class="equal-button" id="equal">=</button>
+                <button class="number-button" id="0">0</button>
+                <button class="number-button" id="decimal">.</button>
+                <button class="operator-button" id="add">+</button>
             </div>
         </div>
     </div>
-    <footer>
-        <p>
-            Copyright ©
-            <script>
-                document.write(new Date().getFullYear())
-            </script>
-            plzusername
-            <a href="https://github.com/plzusername" target="_blank">
-                <i class="fa fa-github"></i>
-            </a>
-        </p>
-
-    </footer>
-    <script src="script.js"></script>
 </body>
 </html>
