@@ -1,114 +1,84 @@
-let numButtons=document.querySelectorAll('.number')
-let operatorButtons=document.querySelectorAll('.operator')
-let decimalButton=document.querySelector('.dot')
-let deleteButton=document.querySelector('.delete')
-let clearButton=document.querySelector('.clear')
-let equalsButton=document.querySelector('.equals')
-let display=document.querySelector('.display-text')
+const currentNumber = {value: ''}
+const previousNumber = {value: ''}
 
-let operatorButton=null;
-let secondOperand=''
-let firstOperand=''
-/*************************************************/
-function operate(operator,num1,num2){
-    switch(operator){
-        case '+':
-            return num1+num2
-            break
-        case '-':
-            return num1-num2
-            break
-        case '*':
-            return num1*num2
-            break
-        case '/':
-            return num1/num2
-            break
+let operator;
+
+function operateArithmatic(num1, num2, operator){
+    num1 = parseFloat(num1)
+    num2 = parseFloat(num2)
+
+    if(num2 == 0 && operator =='/'){
+        return 'ERROR'
     }
+
+    if(operator == '/') return num1 / num2
+    if(operator == '*') return num1 * num2
+    if(operator == '+') return num1 + num2
+    if(operator == '-') return num1 - num2
 }
-function getNumber(){
-    let numButton=this.textContent
-    if(display.textContent=='ERROR'){
-        clearNum()
-        return;
-    }
-    if(!operatorButton){
-        firstOperand+=numButton
-        display.textContent=firstOperand
-    }
-    else{
-        secondOperand+=numButton
-        display.textContent=secondOperand
+
+function clear(){
+    currentNumber.value = ''
+    previousNumber.value = ''
+    operator = ''
+}
+
+function removeDigit(){
+    currentNumber.value = currentNumber.value.slice(0, -1)
+}
+
+function addDigit(digit){
+    if(currentNumber.value.length < 23){
+        currentNumber.value += digit
     }
 }
 
-function getOperator(){
-    if(display.textContent=='ERROR'){
-        clearNum()
-        return;
+function setOperator(operatorInput){
+    operator = operatorInput
+}
+
+function addDecimal(){
+    if(currentNumber.value.length == 0){
+        addDigit('0')
     }
-    operatorButton=this.textContent
-    if(secondOperand){
-        evaluate()
+    if(!currentNumber.value.includes('.') && currentNumber.value.length < 22){
+        addDigit('.')
     }
 }
-function deleteNum(){
-    if(display.textContent=='ERROR'){
-        clearNum()
-        return
-    }
-    if(operatorButton){
-        secondOperand=secondOperand.slice(0,-1)
-        secondOperand=secondOperand||'0'
-        display.textContent=secondOperand
-    }
-    else{
-        firstOperand=firstOperand.slice(0,-1)
-        firstOperand=firstOperand||'0'
-        display.textContent=firstOperand
+
+function addZero(){
+    if(!(currentNumber.value.length == 0)){
+        addDigit('0')
     }
 }
-function clearNum(){
-    firstOperand=secondOperand=''
-    operatorButton=null
-    display.textContent='0'
-}
-function decimalNum(){
-    if(firstOperand==''&&secondOperand==''){
-        firstOperand='0'
-        display.textContent
-    }
-     if (display.textContent.includes('.')) return;
-     if (operatorButton) {
-         secondOperand += '.';
-         display.textContent = secondOperand;
-     } else {
-        
-         firstOperand += '.';
-         display.textContent = firstOperand;
-     }
-    if(display.textContent=='ERROR'){
-        clearNum()
-        return 
-    }
-}
+
 function evaluate(){
-    let number1=parseFloat(firstOperand)
-    let number2=parseFloat(secondOperand)
-    let result=operate(operatorButton,number1,number2)
-    display.textContent=result.toFixed(1)
-    secondOperand=''
-    firstOperand=result.toString()
-    console.log(result)
+    changeCurrentNumberEquals()
+    operator = ''
+    handleDivideByZero()
 }
-/*************************************************/
-    // Your event listener setup here
-    
 
+function handleDivideByZero(){
+    if(currentNumber.value == 'ERROR' || previousNumber.value == 'ERROR'){
+        currentNumber.value = ''
+        previousNumber.value = ''
+        operator = ''
+    }
+}
 
-operatorButtons.forEach(operator => operator.addEventListener('click',getOperator))
-numButtons.forEach(number => number.addEventListener('click',getNumber))
-deleteButton.addEventListener('click',deleteNum)
-clearButton.addEventListener('click',clearNum)
-decimalButton.addEventListener('click',decimalNum)
-equalsButton.addEventListener('click',evaluate)
+function selectOperator(operatorInput){
+    changeCurrentNumber()
+    setOperator(operatorInput)
+    handleDivideByZero()
+}
+
+function changeCurrentNumber(){
+    const currentNumberValue = currentNumber.value
+    previousNumber.value = previousNumber.value ? operateArithmatic(previousNumber.value, currentNumber.value, operator) : currentNumberValue
+    currentNumber.value = ''
+}
+
+function changeCurrentNumberEquals(){
+    currentNumber.value = operateArithmatic(previousNumber.value, currentNumber.value, operator)
+    previousNumber.value = ''
+}
