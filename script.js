@@ -1,7 +1,7 @@
 const currentNumber = {value: ''}
 const previousNumber = {value: ''}
 
-let operator;
+let operator = '';
 
 function operateArithmatic(num1, num2, operator){
     num1 = parseFloat(num1)
@@ -53,6 +53,7 @@ function addZero(){
 }
 
 function evaluate(){
+    if (previousNumber.value == '' || currentNumber.value == '') return
     changeCurrentNumberEquals()
     operator = ''
     handleDivideByZero()
@@ -67,6 +68,7 @@ function handleDivideByZero(){
 }
 
 function selectOperator(operatorInput){
+    if (currentNumber.value == '') return
     changeCurrentNumber()
     setOperator(operatorInput)
     handleDivideByZero()
